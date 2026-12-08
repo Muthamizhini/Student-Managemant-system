@@ -1,0 +1,168 @@
+
+<div class="dashboard">
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">🎓</div>
+      <div>
+        <h1>StudentHub</h1>
+        <p>Student Management System</p>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span class="status-dot"></span>
+      <span>Admin Dashboard</span>
+    </div>
+  </header>
+
+  <main class="main-content">
+
+    <section class="welcome-section">
+      <div>
+        <p class="welcome-label">WELCOME BACK</p>
+        <h2>Student Dashboard 👋</h2>
+        <p class="welcome-description">
+          Manage your students and academic information in one place.
+        </p>
+      </div>
+      <div class="welcome-icon">📚</div>
+    </section>
+
+    <section class="stats-grid">
+      <div class="stat-card blue-card">
+        <div class="stat-icon">👨‍🎓</div>
+        <div>
+          <p>Total Students</p>
+          <h2>{{ students.length }}</h2>
+          <span>Registered students</span>
+        </div>
+      </div>
+
+      <div class="stat-card purple-card">
+        <div class="stat-icon">🏢</div>
+        <div>
+          <p>Total Departments</p>
+          <h2>{{ departmentCount }}</h2>
+          <span>Active departments</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-grid">
+
+      <div class="panel form-panel">
+        <div class="panel-heading">
+          <div>
+            <h2>{{ editingStudentId ? 'Update Student' : 'Add New Student' }}</h2>
+            <p>Enter student information below</p>
+          </div>
+          <span class="heading-icon">✏️</span>
+        </div>
+
+        <form (ngSubmit)="addStudent()">
+
+          <div class="form-group">
+            <label>Student ID</label>
+            <input type="text" [(ngModel)]="studentId"
+              name="studentId" placeholder="Enter student ID" required>
+          </div>
+
+          <div class="form-group">
+            <label>Student Name</label>
+            <input type="text" [(ngModel)]="studentName"
+              name="studentName" placeholder="Enter full name" required>
+          </div>
+
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" [(ngModel)]="studentEmail"
+              name="studentEmail" placeholder="Enter email address" required>
+          </div>
+
+          <div class="form-group">
+            <label>Age</label>
+            <input type="number" [(ngModel)]="studentAge"
+              name="studentAge" placeholder="Enter age" required>
+          </div>
+
+          <div class="form-group">
+            <label>Department</label>
+            <input type="text" [(ngModel)]="studentDepartment"
+              name="studentDepartment" placeholder="Enter department" required>
+          </div>
+
+          <div class="form-buttons">
+            <button type="submit" class="primary-btn">
+              {{ editingStudentId ? 'Update Student' : '+ Add Student' }}
+            </button>
+            <button type="button" class="secondary-btn" (click)="clearForm()">
+              Clear
+            </button>
+          </div>
+
+        </form>
+      </div>
+
+      <div class="panel students-panel">
+        <div class="panel-heading">
+          <div>
+            <h2>Student Records</h2>
+            <p>View and manage all students</p>
+          </div>
+          <span class="record-count">{{ students.length }} Records</span>
+        </div>
+
+        <div class="search-box">
+          <span>🔍</span>
+          <input type="text" [(ngModel)]="searchText"
+            placeholder="Search students..." name="searchText">
+        </div>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Age</th>
+                <th>Department</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              @for (student of filteredStudents; track student.id) {
+                <tr>
+                  <td>{{ student.studentId }}</td>
+                  <td class="student-name">{{ student.name }}</td>
+                  <td>{{ student.email }}</td>
+                  <td>{{ student.age }}</td>
+                  <td><span class="department-tag">{{ student.department }}</span></td>
+                  <td class="actions">
+                    <button type="button" class="edit-btn"
+                      (click)="editStudent(student)">Edit</button>
+                    <button type="button" class="delete-btn"
+                      (click)="deleteStudent(student.id)">Delete</button>
+                  </td>
+                </tr>
+              } @empty {
+                <tr>
+                  <td colspan="6" class="empty-message">
+                    No student records found.
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+    <footer>
+      <p>© 2026 StudentHub · Student Management System</p>
+    </footer>
+
+  </main>
+</div>
